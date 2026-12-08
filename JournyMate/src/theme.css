@@ -1,0 +1,839 @@
+/* =========================================================
+   JournyMate Theme
+========================================================= */
+
+:root {
+  --color-midnight: #0b1220;
+  --color-charcoal: #141c2f;
+  --color-slate: #1e293b;
+  --color-steel: #334155;
+  --color-cloud: #e2e8f0;
+  --color-fog: #94a3b8;
+  --color-gold: #f5b301;
+  --color-amber: #ffcd3c;
+  --color-teal: #2ec4b6;
+  --color-coral: #ff6b6b;
+  --color-emerald: #2dd881;
+}
+
+/* =========================================================
+   Base
+========================================================= */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-midnight);
+  color: var(--color-cloud);
+}
+
+a {
+  color: var(--color-teal);
+}
+
+/* =========================================================
+   Cards
+========================================================= */
+
+.card {
+  background-color: var(--color-charcoal);
+  color: var(--color-cloud);
+  border: 1px solid var(--color-steel);
+}
+
+.card .text-muted {
+  color: var(--color-fog) !important;
+}
+
+.card-dark-soft {
+  background-color: var(--color-slate) !important;
+  border: 1px solid var(--color-steel);
+}
+
+/* =========================================================
+   Forms
+========================================================= */
+
+.form-control,
+.form-select {
+  background-color: var(--color-slate);
+  border-color: var(--color-steel);
+  color: var(--color-cloud);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--color-slate);
+  color: var(--color-cloud);
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 0.2rem rgba(245, 179, 1, 0.25);
+}
+
+.form-control::placeholder {
+  color: var(--color-fog);
+}
+
+/* =========================================================
+   Authentication Pages
+   Login / Register
+========================================================= */
+
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  box-sizing: border-box;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 630px;
+  padding: 35px 40px 28px;
+  background-color: var(--color-charcoal);
+  color: var(--color-cloud);
+  border: 1px solid var(--color-steel);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.auth-logo {
+  display: block;
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+  margin: 0 auto 18px;
+  border-radius: 16px;
+}
+
+.auth-card h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px !important;
+}
+
+.auth-card .form-label {
+  font-weight: 600;
+  color: var(--color-cloud);
+}
+
+.auth-card .form-control {
+  min-height: 56px;
+  font-size: 1rem;
+  border-radius: 10px;
+}
+
+.auth-card button {
+  width: 100%;
+  min-height: 48px;
+}
+
+.auth-register-text {
+  text-align: center;
+  font-size: 0.9rem;
+  margin: 20px 0 0;
+  color: var(--color-fog);
+}
+
+.auth-register-text a {
+  color: var(--color-teal);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-register-text a:hover {
+  text-decoration: underline;
+}
+
+/*
+   IMPORTANT:
+   Login/Register pages have no sidebar.
+*/
+.auth-page {
+  margin-left: 0 !important;
+}
+
+/* =========================================================
+   Hover Image Cards
+========================================================= */
+
+.place-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  min-height: 220px;
+  cursor: pointer;
+  border: 1px solid var(--color-steel);
+  background-color: var(--color-charcoal);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.place-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.place-card .place-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.place-card:hover .place-card-img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.place-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 18, 32, 0.15) 0%,
+    rgba(11, 18, 32, 0.85) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+.place-card:hover::after {
+  opacity: 1;
+}
+
+.place-card-body {
+  position: relative;
+  z-index: 2;
+  padding: 18px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.place-card.selected {
+  border: 2px solid var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(245, 179, 1, 0.25);
+}
+
+/* =========================================================
+   Selection Bar
+========================================================= */
+
+.selection-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 50;
+  background-color: var(--color-slate);
+  border-top: 1px solid var(--color-steel);
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================
+   Travel Mode
+========================================================= */
+
+.travel-mode-option {
+  border: 1px solid var(--color-steel);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  background-color: var(--color-slate);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.travel-mode-option:hover {
+  border-color: var(--color-gold);
+}
+
+.travel-mode-option.active {
+  border-color: var(--color-gold);
+  background-color: rgba(245, 179, 1, 0.12);
+}
+
+/* =========================================================
+   Buttons
+========================================================= */
+
+.btn-gold {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  color: #14171f;
+  font-weight: 600;
+}
+
+.btn-gold:hover {
+  background-color: var(--color-amber);
+  border-color: var(--color-amber);
+  color: #14171f;
+}
+
+.btn-teal {
+  background-color: var(--color-teal);
+  border-color: var(--color-teal);
+  color: #0b1220;
+  font-weight: 600;
+}
+
+.btn-teal:hover {
+  background-color: #26b0a3;
+  border-color: #26b0a3;
+  color: #0b1220;
+}
+
+.admin-badge {
+  background-color: rgba(245, 179, 1, 0.15);
+  color: var(--color-gold);
+  border: 1px solid var(--color-gold);
+}
+
+/* =========================================================
+   JOURNYMATE SIDEBAR
+========================================================= */
+
+.app-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 230px;
+  height: 100vh;
+  min-height: 100vh;
+
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 10px 9px 10px;
+  box-sizing: border-box;
+
+  background: #143d56;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+
+  /*
+     IMPORTANT:
+     Sidebar itself can scroll.
+     This fixes the problem where the bottom
+     buttons were getting cut off.
+  */
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+/* Chrome scrollbar */
+
+.app-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.app-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.app-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* =========================================================
+   Sidebar Logo
+========================================================= */
+
+.brand-link {
+  min-height: 86px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+
+  text-decoration: none;
+  border-radius: 12px;
+
+  flex-shrink: 0;
+}
+
+.sidebar-logo {
+  display: block;
+  width: 178px;
+  max-height: 78px;
+  object-fit: contain;
+}
+
+.sidebar-admin-badge {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+
+  font-size: 0.62rem;
+  font-weight: 800;
+
+  color: #14171f;
+  background: var(--color-gold);
+
+  padding: 3px 6px;
+  border-radius: 999px;
+}
+
+/* =========================================================
+   Sidebar Divider
+========================================================= */
+
+.sidebar-divider {
+  height: 1px;
+  margin: 0 0 9px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   Sidebar Navigation
+========================================================= */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  flex-shrink: 0;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-height: 42px;
+
+  padding: 9px 12px;
+
+  color: #dce8ef;
+
+  text-decoration: none;
+
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+
+  font-weight: 650;
+  font-size: 0.92rem;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.sidebar-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.sidebar-link.active {
+  color: #fff;
+  background: #31566f;
+  border-left-color: var(--color-gold);
+}
+
+.sidebar-icon {
+  width: 20px;
+  min-width: 20px;
+
+  text-align: center;
+
+  font-size: 1rem;
+}
+
+/* =========================================================
+   Sidebar Footer
+========================================================= */
+
+.sidebar-footer {
+  margin-top: auto;
+
+  padding: 8px 4px 2px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  flex-shrink: 0;
+}
+
+.sidebar-user-name {
+  color: #e9f1f5;
+
+  font-size: 0.8rem;
+  font-weight: 600;
+
+  padding: 5px 8px 7px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Sidebar Buttons
+========================================================= */
+
+.sidebar-logout,
+.sidebar-login {
+  width: 100%;
+
+  border: 0;
+  border-radius: 8px;
+
+  padding: 8px 10px;
+
+  margin-top: 4px;
+
+  font-size: 0.84rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.sidebar-logout {
+  color: #ffd6d6;
+  background: rgba(255, 107, 107, 0.12);
+}
+
+.sidebar-logout:hover {
+  background: rgba(255, 107, 107, 0.22);
+  transform: translateY(-1px);
+}
+
+.sidebar-login {
+  color: #14171f;
+  background: var(--color-gold);
+}
+
+.sidebar-login:hover {
+  background: var(--color-amber);
+}
+
+/*
+   Admin Login is intentionally hidden/removed.
+   Users should not have an Admin Login button
+   in the sidebar.
+*/
+
+.sidebar-admin-link {
+  display: none !important;
+}
+
+/* =========================================================
+   Main Content
+========================================================= */
+
+.app-main {
+  min-width: 0;
+
+  margin-left: 230px;
+
+  width: calc(100% - 230px);
+
+  min-height: 100vh;
+}
+
+/* =========================================================
+   Wishlist
+========================================================= */
+
+.wishlist-heart {
+  border: 0;
+  background: transparent;
+
+  color: var(--color-coral);
+
+  padding: 0;
+
+  font-size: 1.25rem;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+/* =========================================================
+   Mobile
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .app-sidebar {
+    position: sticky;
+    top: 0;
+
+    width: 100%;
+    height: auto;
+    min-height: auto;
+
+    padding: 7px 8px;
+
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .brand-link {
+    min-height: 64px;
+
+    justify-content: flex-start;
+
+    padding-left: 10px;
+  }
+
+  .sidebar-logo {
+    width: 150px;
+    max-height: 58px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+
+    overflow-x: auto;
+
+    padding-bottom: 4px;
+  }
+
+  .sidebar-link {
+    flex: 0 0 auto;
+
+    min-height: 38px;
+
+    padding: 8px 11px;
+  }
+
+  .sidebar-footer {
+    display: flex;
+
+    gap: 6px;
+
+    align-items: center;
+
+    border-top: 0;
+
+    padding-top: 5px;
+  }
+
+  .sidebar-user-name {
+    display: none;
+  }
+
+  .sidebar-logout,
+  .sidebar-login {
+    width: auto;
+
+    margin-top: 0;
+
+    padding: 7px 10px;
+  }
+
+  .app-main {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .app-main-full {
+  margin-left: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+  /* Mobile login */
+
+  .auth-page {
+    min-height: 100vh;
+
+    padding: 20px 14px;
+  }
+
+  .auth-card {
+    max-width: 100%;
+
+    padding: 28px 20px 24px;
+
+    border-radius: 14px;
+  }
+
+  .auth-logo {
+    width: 135px;
+    height: 135px;
+  }
+
+  .auth-card h3 {
+    font-size: 1.7rem;
+  }
+}
+
+/* =========================================================
+   Small Phones
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .auth-page {
+    padding: 15px 10px;
+  }
+
+  .auth-card {
+    padding: 24px 16px 20px;
+  }
+
+  .auth-logo {
+    width: 120px;
+    height: 120px;
+  }
+
+  .auth-card h3 {
+    font-size: 1.5rem;
+  }
+
+  .auth-card .form-control {
+    min-height: 52px;
+  }
+}
+/* =========================================================
+   JournyMate Footer
+========================================================= */
+
+.jm-footer {
+  margin-top: 40px;
+  padding: 28px 0 18px;
+  background-color: var(--color-charcoal);
+  color: var(--color-cloud);
+}
+
+.footer-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.footer-brand {
+  color: var(--color-gold);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.footer-description {
+  color: var(--color-fog);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.footer-title {
+  color: var(--color-gold);
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.footer-links {
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 7px;
+}
+
+.footer-links a {
+  color: var(--color-fog);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--color-cloud);
+}
+
+.footer-subscribe {
+  display: flex;
+  gap: 7px;
+}
+
+.footer-subscribe .form-control {
+  min-height: 38px;
+  font-size: 0.82rem;
+}
+
+.footer-subscribe .btn {
+  min-width: 58px;
+  white-space: nowrap;
+}
+
+.footer-message {
+  color: var(--color-teal);
+  font-size: 0.75rem;
+  margin: 7px 0 0;
+}
+
+.footer-divider {
+  margin: 20px 0 14px;
+  border-color: var(--color-steel);
+  opacity: 0.55;
+}
+
+.footer-copyright {
+  color: var(--color-fog);
+  font-size: 0.78rem;
+  text-align: center;
+  margin: 0;
+}
+
+/* =========================================================
+   Footer Mobile
+========================================================= */
+
+@media (max-width: 768px) {
+  .jm-footer {
+    margin-top: 30px;
+    padding: 24px 0 16px;
+  }
+
+  .footer-subscribe {
+    max-width: 100%;
+  }
+
+  .footer-copyright {
+    padding: 0 10px;
+    line-height: 1.5;
+  }
+}
